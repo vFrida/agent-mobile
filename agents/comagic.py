@@ -1059,7 +1059,7 @@ def main() -> int:
     parser.add_argument("--registry", default=os.environ.get("COMAGIC_REGISTRY"), help="注册中心地址")
     parser.add_argument("--registry-username", default=os.environ.get("COMAGIC_REGISTRY_USERNAME") or DEFAULT_USERNAME)
     parser.add_argument("--registry-password", default=os.environ.get("COMAGIC_REGISTRY_PASSWORD") or DEFAULT_PASSWORD)
-    parser.add_argument("--name", default=os.environ.get("COMAGIC_MOBILE_NAME") or socket.gethostname())
+    parser.add_argument("--name", default=os.environ.get("COMAGIC_MOBILE_NAME") or f"comagic@{socket.gethostname()}")
     args = parser.parse_args()
 
     if not Path(COMAGIC_BIN).exists() and not shutil.which(COMAGIC_BIN):
