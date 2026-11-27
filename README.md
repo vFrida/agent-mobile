@@ -10,9 +10,9 @@ A mobile client for the Comagic CLI. Connect to the service running on your deve
 agent-mobile/
 ├── android/        Android client (Kotlin + Compose, Gradle)
 ├── ios/            iOS client (SwiftUI, XcodeGen)
-├── agents/         bridge: comagic.py / cursor.py
+├── agents/         bridge: comagic.py / cursor.py / agy.py
 ├── server/         registry (multi-machine discovery and reverse proxy)
-├── scripts/        pairing and autostart (serve.sh / serve-cursor.sh)
+├── scripts/        pairing and autostart (serve.sh / serve-cursor.sh / serve-agy.sh)
 └── docs/           feature overview and icons
 ```
 
@@ -36,6 +36,7 @@ tail -f ~/Library/Logs/comagic-mobile/server.log
   launchctl bootout gui/$(id -u)/com.comagic.mobile-registry
   ```
 - The Cursor agent can autostart too: `~/Library/LaunchAgents/com.comagic.mobile-cursor-agent.plist` (`scripts/serve-cursor.sh`, port 4909).
+- The Antigravity (`agy`) agent can be started with `scripts/serve-agy.sh` (default port 4910).
 - This starts at login. To start before login, put the plists in `/Library/LaunchDaemons` and load them as root.
 
 ## Pairing
@@ -48,9 +49,12 @@ python3 agents/comagic.py --directory /Users/txc --port 4907
 
 # or the Cursor Agent CLI (requires `agent login` / CURSOR_API_KEY)
 python3 agents/cursor.py --directory /Users/txc --port 4909
+
+# or the Antigravity CLI (requires `agy` on PATH and logged in)
+python3 agents/agy.py --directory /Users/txc --port 4910
 ```
 
-On first start it prints the address, the username `comagic` and the password, then renders a pairing QR code. The password defaults to the fixed value `YFl4cVaQ8smozi4I` (override with `--password` or `COMAGIC_MOBILE_PASSWORD` / `CURSOR_MOBILE_PASSWORD`). See [server/README.md](server/README.md) for details.
+On first start it prints the address, the username `comagic` and the password, then renders a pairing QR code. The password defaults to the fixed value `YFl4cVaQ8smozi4I` (override with `--password` or `COMAGIC_MOBILE_PASSWORD` / `CURSOR_MOBILE_PASSWORD` / `AGY_MOBILE_PASSWORD`). See [server/README.md](server/README.md) for details.
 
 > Permission approval from the phone needs the `comagic web` backend (option 2). The run-based bridge auto-rejects permission requests; enable `COMAGIC_RUN_AUTO=1` if you want it to approve automatically.
 

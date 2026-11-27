@@ -193,7 +193,7 @@ final class AppModel: ObservableObject {
     private static func isSupportedAgent(_ server: RegistryServer) -> Bool {
         guard server.online == true else { return false }
         let type = (server.type ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        return type.isEmpty || type == "comagic" || type == "cursor"
+        return type.isEmpty || type == "comagic" || type == "cursor" || type == "agy"
     }
 
     private static func normalizeRegistryURL(_ input: String) -> String {

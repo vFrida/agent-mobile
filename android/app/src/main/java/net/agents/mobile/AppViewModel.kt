@@ -383,7 +383,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             it.online && (
                 it.type.isBlank() ||
                     it.type.equals("comagic", ignoreCase = true) ||
-                    it.type.equals("cursor", ignoreCase = true)
+                    it.type.equals("cursor", ignoreCase = true) ||
+                    it.type.equals("agy", ignoreCase = true)
                 )
         }
 

@@ -23,6 +23,20 @@ class RegistryDefaultsTest {
     }
 
     @Test
+    fun decodesAgyRegistrationDefaults() {
+        val body = """
+            {"data":[{"id":"xyz","name":"agy@mbp","type":"agy","online":true,
+            "defaultAgent":"agent",
+            "defaultModel":{"id":"gemini-4-neon-high","providerID":"agy"}}]}
+        """.trimIndent()
+        val server = json.decodeFromString<RegistryListResponse>(body).data.single()
+        assertEquals("agy", server.type)
+        assertEquals("agent", server.defaultAgent)
+        assertEquals("gemini-4-neon-high", server.defaultModel?.id)
+        assertEquals("agy", server.defaultModel?.providerID)
+    }
+
+    @Test
     fun toleratesMissingDefaults() {
         val body = """{"data":[{"id":"abc","type":"comagic","online":true}]}"""
         val server = json.decodeFromString<RegistryListResponse>(body).data.single()

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/.." && pwd)"
+
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+
+exec /usr/bin/python3 -u "$ROOT/agents/agy.py" \
+  --host "${AGY_MOBILE_HOST:-0.0.0.0}" \
+  --port "${AGY_MOBILE_PORT:-4910}" \
+  --directory "${AGY_MOBILE_DIR:-$HOME}" \
+  --no-qr

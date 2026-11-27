@@ -10,9 +10,9 @@ Comagic CLI 的移动客户端：连接开发机上的服务，在手机上发�
 agent-mobile/
 ├── android/        Android 客户端（Kotlin + Compose，Gradle）
 ├── ios/            iOS 客户端（SwiftUI，XcodeGen）
-├── agents/         bridge：comagic.py / cursor.py
+├── agents/         bridge：comagic.py / cursor.py / agy.py
 ├── server/         注册中心（多机发现与反向代理）
-├── scripts/        配对、开机自启（serve.sh / serve-cursor.sh）
+├── scripts/        配对、开机自启（serve.sh / serve-cursor.sh / serve-agy.sh）
 └── docs/           功能说明与图标
 ```
 
@@ -36,6 +36,7 @@ tail -f ~/Library/Logs/comagic-mobile/server.log
   launchctl bootout gui/$(id -u)/com.comagic.mobile-registry
   ```
 - Cursor agent 同样可自启：`~/Library/LaunchAgents/com.comagic.mobile-cursor-agent.plist`（`scripts/serve-cursor.sh`，端口 4909）。
+- Antigravity (`agy`) agent 可通过 `scripts/serve-agy.sh` 启动（默认端口 4910）。
 - 这是登录后启动；如需开机未登录也启动，需要把 plist 放到 `/Library/LaunchDaemons` 并用 root 加载。
 
 ## 配对
@@ -48,9 +49,12 @@ python3 agents/comagic.py --directory /Users/txc --port 4907
 
 # 或 Cursor Agent CLI（需已 agent login / CURSOR_API_KEY）
 python3 agents/cursor.py --directory /Users/txc --port 4909
+
+# 或 Antigravity CLI（需已安装并登录 agy）
+python3 agents/agy.py --directory /Users/txc --port 4910
 ```
 
-首次启动会打印地址、用户名 `comagic` 和密码，并生成配对二维码。密码默认固定为 `YFl4cVaQ8smozi4I`（可用 `--password` 或 `COMAGIC_MOBILE_PASSWORD` / `CURSOR_MOBILE_PASSWORD` 覆盖）。详见 [server/README.md](server/README.md)。
+首次启动会打印地址、用户名 `comagic` 和密码，并生成配对二维码。密码默认固定为 `YFl4cVaQ8smozi4I`（可用 `--password` 或 `COMAGIC_MOBILE_PASSWORD` / `CURSOR_MOBILE_PASSWORD` / `AGY_MOBILE_PASSWORD` 覆盖）。详见 [server/README.md](server/README.md)。
 
 > 手机上审批权限需要 `comagic web` 后端（方式二）。run 模式的 bridge 会自动拒绝权限请求；如需自动批准，可开启 `COMAGIC_RUN_AUTO=1`。
 

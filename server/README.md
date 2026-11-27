@@ -37,7 +37,7 @@ Registry endpoints (all require Basic Auth; default `comagic` / `YFl4cVaQ8smozi4
 
 | Endpoint | Description |
 | --- | --- |
-| `POST /api/register` | Register a bridge with `{name,type,url,username,password,directory,version,defaultAgent,defaultModel}`; `type` is `comagic` or `cursor`; `defaultAgent` / `defaultModel` are the agent's default session type and default model (`{id,providerID}`) |
+| `POST /api/register` | Register a bridge with `{name,type,url,username,password,directory,version,defaultAgent,defaultModel}`; `type` is `comagic`, `cursor`, or `agy`; `defaultAgent` / `defaultModel` are the agent's default session type and default model (`{id,providerID}`) |
 | `POST /api/agents/{id}/heartbeat` | Heartbeat; marked offline after 60s |
 | `DELETE /api/agents/{id}` | Deregister (called automatically when the bridge exits) |
 | `GET /api/agents` | Registered servers (with online status, `defaultAgent`, `defaultModel`) |

@@ -16,14 +16,14 @@ Android / iOS app
         │  /api/agents discovery
         │  /s/<agent_id>/... reverse proxy (including SSE)
         ▼
-   Agent agents/comagic.py (4907) or agents/cursor.py (4909)
+   Agent agents/comagic.py (4907) / agents/cursor.py (4909) / agents/agy.py (4910)
         │
         ▼
-   comagic run --format json  /  agent -p --output-format stream-json
+   comagic run --format json  /  agent -p --output-format stream-json  /  agy --output-format stream-json -p
 ```
 
 - **Registry**: stores each agent's name, type, version and online status, and reverse-proxies HTTP/SSE.
-- **Agent**: turns app requests into CLI subprocess calls and manages session state; `type` is `comagic` or `cursor`.
+- **Agent**: turns app requests into CLI subprocess calls and manages session state; `type` is `comagic`, `cursor`, or `agy`.
 - **App**: talks only to the registry, never directly to development machines.
 
 ---
@@ -55,6 +55,14 @@ python3 agents/cursor.py \
   --registry http://<registry-ip>:4908 \
   --no-qr
 # or: ./scripts/serve-cursor.sh
+
+# Antigravity (requires `agy` on PATH and logged in)
+python3 agents/agy.py \
+  --port 4910 \
+  --directory ~ \
+  --registry http://<registry-ip>:4908 \
+  --no-qr
+# or: ./scripts/serve-agy.sh
 ```
 
 Check the online agents:
@@ -85,6 +93,10 @@ environment=HOME="/home/user",COMAGIC_REGISTRY="http://192.168.100.136:4908"
 [program:cursor-agent]
 command=/path/to/agent-mobile/scripts/serve-cursor.sh
 environment=HOME="/home/user",COMAGIC_REGISTRY="http://192.168.100.136:4908",PATH="/home/user/.local/bin:%(ENV_PATH)s"
+
+[program:agy-agent]
+command=/path/to/agent-mobile/scripts/serve-agy.sh
+environment=HOME="/home/user",COMAGIC_REGISTRY="http://192.168.100.136:4908",PATH="/home/user/.local/bin:%(ENV_PATH)s"
 ```
 
 ---
@@ -107,7 +119,7 @@ environment=HOME="/home/user",COMAGIC_REGISTRY="http://192.168.100.136:4908",PAT
 - Swipe an agent to reveal "Cancel / Delete".
   - Deleting only affects this device and adds the agent to a hidden list, so it will not reappear after refresh.
   - Settings offers "Restore deleted agents".
-- Only **online** agents returned by the registry are shown, with type `comagic` / `cursor` (or no type).
+- Only **online** agents returned by the registry are shown, with type `comagic` / `cursor` / `agy` (or no type).
 
 ### 3.3 Settings
 
@@ -173,22 +185,24 @@ Registering the same URL again reuses the original id.
 
 ## 6. Configuration
 
-### Agents (`agents/comagic.py` / `agents/cursor.py`)
+### Agents (`agents/comagic.py` / `agents/cursor.py` / `agents/agy.py`)
 
-| Flag | Environment variable (comagic / cursor) | Default |
+| Flag | Environment variable (comagic / cursor / agy) | Default |
 | --- | --- | --- |
-| `--host` | `COMAGIC_MOBILE_HOST` / `CURSOR_MOBILE_HOST` | `0.0.0.0` |
-| `--port` | `COMAGIC_MOBILE_PORT` / `CURSOR_MOBILE_PORT` | `4907` / `4909` |
-| `--username` | `COMAGIC_MOBILE_USERNAME` / `CURSOR_MOBILE_USERNAME` | `comagic` |
-| `--password` | `COMAGIC_MOBILE_PASSWORD` / `CURSOR_MOBILE_PASSWORD` | `YFl4cVaQ8smozi4I` |
-| `--directory` | `COMAGIC_MOBILE_DIR` / `CURSOR_MOBILE_DIR` | current directory |
-| `--name` | `COMAGIC_MOBILE_NAME` / `CURSOR_MOBILE_NAME` | hostname / `cursor@hostname` |
+| `--host` | `COMAGIC_MOBILE_HOST` / `CURSOR_MOBILE_HOST` / `AGY_MOBILE_HOST` | `0.0.0.0` |
+| `--port` | `COMAGIC_MOBILE_PORT` / `CURSOR_MOBILE_PORT` / `AGY_MOBILE_PORT` | `4907` / `4909` / `4910` |
+| `--username` | `COMAGIC_MOBILE_USERNAME` / `CURSOR_MOBILE_USERNAME` / `AGY_MOBILE_USERNAME` | `comagic` |
+| `--password` | `COMAGIC_MOBILE_PASSWORD` / `CURSOR_MOBILE_PASSWORD` / `AGY_MOBILE_PASSWORD` | `YFl4cVaQ8smozi4I` |
+| `--directory` | `COMAGIC_MOBILE_DIR` / `CURSOR_MOBILE_DIR` / `AGY_MOBILE_DIR` | current directory |
+| `--name` | `COMAGIC_MOBILE_NAME` / `CURSOR_MOBILE_NAME` / `AGY_MOBILE_NAME` | hostname / `cursor@hostname` / `agy@hostname` |
 | `--registry` | `COMAGIC_REGISTRY` (shared) | none (no registration) |
 | `--registry-username` | `COMAGIC_REGISTRY_USERNAME` | `comagic` |
 | `--registry-password` | `COMAGIC_REGISTRY_PASSWORD` | same as above |
 | `--no-qr` | – | do not print the pairing QR code (for long-running use) |
 | – | `CURSOR_AGENT_BIN` | `agent` / `cursor-agent` |
 | – | `CURSOR_RUN_FORCE=0` | `--force` is added by default; set to `0` to disable |
+| – | `AGY_BIN` | `agy` / `~/.local/bin/agy` |
+| – | `AGY_SKIP_PERMISSIONS=0` | `--dangerously-skip-permissions` is added by default; set to `0` to disable |
 
 ### App
 
